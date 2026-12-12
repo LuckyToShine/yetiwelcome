@@ -13,7 +13,7 @@ pkgs.rustPlatform.buildRustPackage {
 
   src = lib.fileset.toSource {
     root = ./.;
-    fileset = lib.fileset.unions [ ./Cargo.toml ./Cargo.lock ./build.rs ./src ./ui ./usr ./etc ];
+    fileset = lib.fileset.unions [ ./Cargo.toml ./Cargo.lock ./build.rs ./src ./ui ./lang ./usr ./etc ];
   };
   cargoLock.lockFile = ./Cargo.lock;
 

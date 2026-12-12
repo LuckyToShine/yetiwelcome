@@ -14,9 +14,15 @@ fn main() -> Result<(), slint::PlatformError> {
     }
 
     let ui = MainWindow::new()?;
+    // Spanish unless --lang en, whatever the system locale says.
+    let lang = lang_arg(env::args());
+    select_language(lang);
+    ui.set_lang(lang.into());
+    ui.on_language_selected(|lang| select_language(&lang));
+
     let (name, version) = os_release(&fs::read_to_string("/etc/os-release").unwrap_or_default());
     ui.set_version(format!("{name} {version}").trim().into());
-    ui.set_edition(format!("KDE Plasma 6 · {}", arch_label(env::consts::ARCH)).into());
+    ui.set_bits(arch_bits(env::consts::ARCH));
     ui.set_plasma(env::var("XDG_CURRENT_DESKTOP").is_ok_and(|d| d.split(':').any(|d| d == "KDE")));
     ui.set_show_at_startup(!flag.exists());
 
@@ -35,6 +41,29 @@ fn main() -> Result<(), slint::PlatformError> {
     });
 
     ui.run()
+}
+
+/// The value after `--lang`: "en", or "es" (the default) for anything else.
+fn lang_arg(args: impl IntoIterator<Item = String>) -> &'static str {
+    let mut args = args.into_iter();
+    while let Some(arg) = args.next() {
+        if arg == "--lang" {
+            return if args.next().as_deref() == Some("en") {
+                "en"
+            } else {
+                "es"
+            };
+        }
+    }
+    "es"
+}
+
+/// Spanish is the source language of the .slint file, which Slint selects as "".
+fn select_language(lang: &str) {
+    let bundled = if lang == "en" { "en" } else { "" };
+    if let Err(e) = slint::select_bundled_translation(bundled) {
+        eprintln!("yetiwelcome: {lang}: {e}");
+    }
 }
 
 fn spawn(program: &str, args: &[&str]) {
@@ -83,16 +112,17 @@ fn os_release(text: &str) -> (String, String) {
     (name, field("VERSION_ID"))
 }
 
-fn arch_label(arch: &str) -> &'static str {
+fn arch_bits(arch: &str) -> i32 {
     match arch {
-        "x86_64" | "aarch64" => "64 bits",
-        _ => "32 bits",
+        "x86_64" | "aarch64" => 64,
+        _ => 32,
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::collections::HashMap;
 
     #[test]
     fn reads_os_release() {
@@ -103,10 +133,62 @@ mod tests {
     }
 
     #[test]
-    fn labels_architecture() {
-        assert_eq!(arch_label("x86_64"), "64 bits");
-        assert_eq!(arch_label("aarch64"), "64 bits");
-        assert_eq!(arch_label("x86"), "32 bits");
+    fn counts_architecture_bits() {
+        assert_eq!(arch_bits("x86_64"), 64);
+        assert_eq!(arch_bits("aarch64"), 64);
+        assert_eq!(arch_bits("x86"), 32);
+    }
+
+    #[test]
+    fn lang_defaults_to_spanish() {
+        let args = |a: &[&str]| lang_arg(a.iter().map(|s| s.to_string()));
+        assert_eq!(args(&["yetiwelcome"]), "es");
+        assert_eq!(args(&["yetiwelcome", "--lang", "en"]), "en");
+        assert_eq!(args(&["yetiwelcome", "--autostart", "--lang", "es"]), "es");
+        assert_eq!(args(&["yetiwelcome", "--lang", "fr"]), "es");
+        assert_eq!(args(&["yetiwelcome", "--lang"]), "es");
+    }
+
+    /// Every `@tr` string in the UI (the Spanish text) has a non-empty English entry, and the
+    /// .po file holds no entry the UI no longer uses.
+    #[test]
+    fn every_string_has_spanish_and_english() {
+        let unquote = |s: &str| s.trim().trim_matches('"').to_owned();
+        let mut english = HashMap::new();
+        let mut msgid = None;
+        for line in include_str!("../lang/en/LC_MESSAGES/yetiwelcome.po").lines() {
+            if let Some(s) = line.strip_prefix("msgid ") {
+                msgid = Some(unquote(s));
+            } else if let Some(s) = line.strip_prefix("msgstr ") {
+                english.insert(msgid.take().unwrap(), unquote(s));
+            }
+        }
+        english.remove(""); // the header
+
+        let ui = include_str!("../ui/yetiwelcome.slint");
+        let spanish: Vec<&str> = ui
+            .split("@tr(\"")
+            .skip(1)
+            .map(|s| &s[..s.find('"').unwrap()])
+            .collect();
+        assert!(
+            spanish.len() >= 50,
+            "found only {} @tr strings",
+            spanish.len()
+        );
+        for es in &spanish {
+            assert!(!es.trim().is_empty(), "empty Spanish string");
+            let en = english
+                .get(*es)
+                .unwrap_or_else(|| panic!("no English for {es:?}"));
+            assert!(!en.trim().is_empty(), "empty English for {es:?}");
+        }
+        for es in english.keys() {
+            assert!(
+                spanish.contains(&es.as_str()),
+                "unused English entry {es:?}"
+            );
+        }
     }
 
     #[test]

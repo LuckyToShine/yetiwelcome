@@ -1,0 +1,169 @@
+# English strings for yetiwelcome. The Spanish source strings live in ui/yetiwelcome.slint.
+msgid ""
+msgstr ""
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Idioma"
+msgstr "Language"
+
+msgid "Bienvenida"
+msgstr "Welcome"
+
+msgid "Primeros pasos"
+msgstr "First Steps"
+
+msgid "Documentación"
+msgstr "Documentation"
+
+msgid "Ayuda"
+msgstr "Help"
+
+msgid "Contribuir"
+msgstr "Contribute"
+
+msgid "Te damos la bienvenida a Yeti Linux"
+msgstr "Welcome to Yeti Linux"
+
+msgid "KDE Plasma 6 · {} bits"
+msgstr "KDE Plasma 6 · {}-bit"
+
+msgid "Computadoras escolares que siempre arrancan limpias."
+msgstr "School computers that always start clean."
+
+msgid "Esta ventana te guía en tus primeros pasos, te muestra dónde pedir ayuda y dónde encontrar más información sobre Yeti Linux."
+msgstr "This window guides you through your first steps, shows you where to get help and where to find more information about Yeti Linux."
+
+msgid "Al apagar cada computadora se borran las descargas, el historial y las sesiones abiertas, así que el siguiente grupo encuentra el equipo limpio y con sus programas listos."
+msgstr "When a computer shuts down, its downloads, history and open sessions are erased, so the next group finds it clean, with its programs ready."
+
+msgid "De parte del equipo BETA, gracias por usar Yeti Linux. Ofrecemos el sistema gratis a las escuelas y les damos soporte. Que tengas una gran clase, y no dudes en enviarnos tus comentarios."
+msgstr "On behalf of the BETA team, thank you for using Yeti Linux. We offer the system to schools for free and support them. Have a great class, and don't hesitate to send us your feedback."
+
+msgid "¡Empecemos!"
+msgstr "Let's go!"
+
+msgid "Unos minutos para conocer tu computadora del salón."
+msgstr "A few minutes to get to know your classroom computer."
+
+msgid "Guarda tu trabajo fuera de la computadora"
+msgstr "Save your work off the computer"
+
+msgid "Tu sesión vive en la memoria y se borra al apagar el equipo: descargas, historial y archivos de tu carpeta personal desaparecen. Antes de terminar la clase, guarda tus trabajos en una memoria USB o en tu cuenta en línea."
+msgstr "Your session lives in memory and is erased when the computer shuts down: downloads, history and the files in your home folder disappear. Before class ends, save your work to a USB drive or to your online account."
+
+msgid "Abrir archivos"
+msgstr "Open files"
+
+msgid "Colores del escritorio"
+msgstr "Desktop colors"
+
+msgid "Ponte cómodo: elige un tema claro u oscuro y tu color favorito. Los cambios duran hasta que apagues la computadora."
+msgstr "Make yourself at home: choose a light or dark theme and your favorite color. Changes last until you shut down the computer."
+
+msgid "Elegir tema"
+msgstr "Choose theme"
+
+msgid "Configuración del sistema"
+msgstr "System Settings"
+
+msgid "Ajusta pantalla, sonido, red e idioma. Para que un cambio quede fijo en todo el salón, pídeselo al encargado de cómputo."
+msgstr "Adjust display, sound, network and language. To make a change permanent for the whole classroom, ask the computer lab manager."
+
+msgid "Abrir configuración"
+msgstr "Open settings"
+
+msgid "Programas de clase"
+msgstr "Class software"
+
+msgid "LibreOffice, GeoGebra, Scratch, QGIS, Python y VS Code ya están instalados, con las mismas versiones para todo el grupo. Búscalos en el menú de inicio."
+msgstr "LibreOffice, GeoGebra, Scratch, QGIS, Python and VS Code are already installed, with the same versions for the whole group. Find them in the start menu."
+
+msgid "Programas nuevos y actualizaciones"
+msgstr "New software and updates"
+
+msgid "Solo el personal de la escuela puede cambiar el sistema. El encargado agrega una línea en el archivo configuration.nix y aplica el cambio con «doas nixos-rebuild switch». Si una actualización falla, elige la versión anterior en el menú de arranque."
+msgstr "Only school staff can change the system. The lab manager adds a line to the configuration.nix file and applies it with “doas nixos-rebuild switch”. If an update fails, choose the previous version in the boot menu."
+
+msgid "Guías para entender Yeti Linux, del salón de clases al encargado de cómputo."
+msgstr "Guides to Yeti Linux, from the classroom to the computer lab manager."
+
+msgid "Cómo funciona Yeti Linux"
+msgstr "How Yeti Linux works"
+
+msgid "Todas las computadoras iguales, limpieza al apagar, protección contra cambios accidentales y programas de clase listos en minutos."
+msgstr "Identical computers, cleanup at shutdown, protection against accidental changes and class software ready in minutes."
+
+msgid "Leer en el sitio"
+msgstr "Read on the website"
+
+msgid "Notas del equipo BETA"
+msgstr "Notes from the BETA team"
+
+msgid "Por qué empezamos el proyecto y qué aprendimos en el camino."
+msgstr "Why we started the project and what we learned along the way."
+
+msgid "Leer el blog"
+msgstr "Read the blog"
+
+msgid "Guía de KDE Plasma"
+msgstr "KDE Plasma guide"
+
+msgid "El escritorio de Yeti Linux es KDE Plasma 6: barra de tareas, menú y carpetas muy parecidos a Windows. La guía de KDE explica cada parte."
+msgstr "The Yeti Linux desktop is KDE Plasma 6: taskbar, menu and folders much like Windows. The KDE guide explains each part."
+
+msgid "Abrir la guía"
+msgstr "Open the guide"
+
+msgid "https://userbase.kde.org/Plasma/es"
+msgstr "https://userbase.kde.org/Plasma"
+
+msgid "Manual de NixOS"
+msgstr "NixOS manual"
+
+msgid "Para el encargado de cómputo: Yeti Linux se basa en NixOS. El manual explica cómo editar configuration.nix, actualizar el sistema y volver a una versión anterior. Está en inglés."
+msgstr "For the computer lab manager: Yeti Linux is based on NixOS. The manual explains how to edit configuration.nix, update the system and roll back to a previous version."
+
+msgid "Abrir el manual"
+msgstr "Open the manual"
+
+msgid "Si eres alumno, pide ayuda primero a tu maestro o al encargado de cómputo: conocen la configuración de tu salón."
+msgstr "If you are a student, ask your teacher or the computer lab manager first: they know how your classroom is set up."
+
+msgid "Equipo BETA"
+msgstr "BETA team"
+
+msgid "Damos soporte gratuito a las escuelas que usan Yeti Linux. Escríbenos cuántas computadoras tiene tu laboratorio y qué programas usan en clase. Respondemos en menos de dos días hábiles."
+msgstr "We give free support to schools that use Yeti Linux. Tell us how many computers your lab has and which programs you use in class. We reply within two business days."
+
+msgid "Escribirnos"
+msgstr "Write to us"
+
+msgid "Comunidad de NixOS"
+msgstr "NixOS community"
+
+msgid "Miles de usuarios resuelven dudas sobre NixOS, el sistema en el que se basa Yeti Linux. El foro está en inglés."
+msgstr "Thousands of users answer questions about NixOS, the system Yeti Linux is based on."
+
+msgid "Abrir el foro"
+msgstr "Open the forum"
+
+msgid "Cuando pidas ayuda, sé paciente y respetuoso, y da información precisa: qué computadora usas, qué programa abriste y qué mensaje apareció."
+msgstr "When you ask for help, be patient and respectful, and give accurate information: which computer you use, which program you opened and what message appeared."
+
+msgid "Yeti Linux es software libre y está abierto a cualquiera que quiera participar."
+msgstr "Yeti Linux is free software and open to anyone who wants to take part."
+
+msgid "Proyecto en GitHub"
+msgstr "Project on GitHub"
+
+msgid "Reporta errores, mejora los textos o propón programas para el salón. En GitHub puedes ver el código y cómo ayudar."
+msgstr "Report bugs, improve the texts or suggest programs for the classroom. On GitHub you can see the code and how to help."
+
+msgid "Abrir GitHub"
+msgstr "Open GitHub"
+
+msgid "Mostrar esta ventana al iniciar"
+msgstr "Show this window at startup"

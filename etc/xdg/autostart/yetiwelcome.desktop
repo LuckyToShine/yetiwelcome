@@ -1,7 +1,11 @@
 [Desktop Entry]
 Type=Application
-Name=yetiwelcome
+Name=Bienvenida
+Name[es]=Bienvenida
+Name[en]=Welcome
 Comment=Pantalla de bienvenida de Yeti Linux
+Comment[es]=Pantalla de bienvenida de Yeti Linux
+Comment[en]=Yeti Linux welcome screen
 Exec=yetiwelcome --autostart
 Icon=yetiwelcome
 Terminal=false
