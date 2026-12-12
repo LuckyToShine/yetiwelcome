@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=yetiwelcome
+Comment=Pantalla de bienvenida de Yeti Linux
+Exec=yetiwelcome --autostart
+Icon=yetiwelcome
+Terminal=false
+NoDisplay=true

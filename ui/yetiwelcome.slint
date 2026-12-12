@@ -1,0 +1,419 @@
+import { CheckBox, ScrollView } from "std-widgets.slint";
+
+// Palette from the Yeti Linux website (css/styles.css), WCAG ratios noted there.
+global Brand {
+    out property <color> sapphire: #0F4C9E;
+    out property <color> sapphire-hover: #0B3A7A;
+    out property <color> sapphire-deep: #081C3A;
+    out property <color> frost: #EEF3F8;
+    out property <color> card: #FFFFFF;
+    out property <color> sunk: #E2EAF2;
+    out property <color> guava: #F4727E;
+    out property <color> guava-hover: #F78A94;
+    out property <color> ink-cta: #020A17;
+    out property <color> ink-mid: #2F4666;
+    out property <color> ink-soft: #4C6280;
+    out property <color> border: #0F4C9E24;
+    out property <image> logo: @image-url("../usr/share/icons/hicolor/scalable/apps/yetiwelcome.svg");
+}
+
+export global Actions {
+    callback open-url(string);
+    callback launch(string);
+}
+
+component Button inherits Rectangle {
+    in property <string> text;
+    in property <bool> cta;
+    callback clicked;
+
+    accessible-role: button;
+    accessible-label: text;
+    accessible-action-default => { clicked(); }
+    forward-focus: focus;
+    horizontal-stretch: 0;
+    min-width: label.preferred-width + 32px;
+    min-height: 38px;
+    border-radius: 8px;
+    // Press feedback on pointer-down, before the click lands.
+    background: cta
+        ? (touch.pressed ? Brand.guava.darker(0.12) : touch.has-hover ? Brand.guava-hover : Brand.guava)
+        : (touch.pressed ? Brand.sapphire-deep : touch.has-hover ? Brand.sapphire-hover : Brand.sapphire);
+    animate background { duration: 100ms; easing: ease-out; }
+
+    focus := FocusScope {
+        width: 100%;
+        height: 100%;
+        key-pressed(event) => {
+            if (event.text == " " || event.text == Key.Return) {
+                root.clicked();
+                return accept;
+            }
+            reject
+        }
+    }
+
+    touch := TouchArea {
+        width: 100%;
+        height: 100%;
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+
+    label := Text {
+        width: 100%;
+        height: 100%;
+        text: root.text;
+        color: cta ? Brand.ink-cta : #FFFFFF;
+        font-size: 14px;
+        font-weight: 600;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+
+    Rectangle {
+        x: -4px;
+        y: -4px;
+        width: parent.width + 8px;
+        height: parent.height + 8px;
+        border-radius: 11px;
+        border-width: focus.has-focus ? 3px : 0;
+        border-color: Brand.sapphire-deep;
+    }
+}
+
+component NavItem inherits Rectangle {
+    in property <string> text;
+    in property <bool> selected;
+    callback clicked;
+
+    accessible-role: tab;
+    accessible-label: text;
+    accessible-action-default => { clicked(); }
+    forward-focus: focus;
+    height: 38px;
+    border-radius: 8px;
+    border-width: focus.has-focus ? 2px : 0;
+    border-color: Brand.sapphire-deep;
+    background: selected ? Brand.sapphire : touch.pressed ? Brand.border.darker(0.2) : touch.has-hover ? Brand.border : transparent;
+    animate background { duration: 100ms; easing: ease-out; }
+
+    focus := FocusScope {
+        width: 100%;
+        height: 100%;
+        key-pressed(event) => {
+            if (event.text == " " || event.text == Key.Return) {
+                root.clicked();
+                return accept;
+            }
+            reject
+        }
+    }
+
+    touch := TouchArea {
+        width: 100%;
+        height: 100%;
+        clicked => { root.clicked(); }
+    }
+
+    Text {
+        x: 14px;
+        height: 100%;
+        text: root.text;
+        color: selected ? #FFFFFF : Brand.ink-mid;
+        font-size: 14px;
+        font-weight: selected ? 600 : 500;
+        vertical-alignment: center;
+    }
+}
+
+component Paragraph inherits Text {
+    color: Brand.ink-mid;
+    font-size: 14px;
+    wrap: word-wrap;
+}
+
+// One step, guide or contact: title, explanation and an optional action.
+component Item inherits Rectangle {
+    in property <string> title;
+    in property <string> body;
+    in property <string> button;
+    in property <string> url;
+    in property <string> command;
+
+    background: Brand.card;
+    border-radius: 12px;
+    border-width: 1px;
+    border-color: Brand.border;
+
+    HorizontalLayout {
+        padding: 18px;
+        spacing: 18px;
+        VerticalLayout {
+            spacing: 6px;
+            alignment: center;
+            Text {
+                text: root.title;
+                color: Brand.sapphire-deep;
+                font-size: 16px;
+                font-weight: 650;
+                wrap: word-wrap;
+            }
+            Paragraph { text: root.body; }
+        }
+        if root.button != "": VerticalLayout {
+            alignment: center;
+            Button {
+                text: root.button;
+                clicked => {
+                    if (root.url != "") {
+                        Actions.open-url(root.url);
+                    } else {
+                        Actions.launch(root.command);
+                    }
+                }
+            }
+        }
+    }
+}
+
+component Page inherits ScrollView {
+    in property <string> title;
+    in property <string> intro;
+    in property <bool> shown;
+
+    opacity: shown ? 1 : 0;
+    visible: self.opacity > 0;
+    animate opacity { duration: 150ms; easing: ease-out; }
+
+    VerticalLayout {
+        padding: 32px;
+        padding-top: 28px;
+        spacing: 12px;
+        alignment: start;
+        Text {
+            text: root.title;
+            color: Brand.sapphire-deep;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.4px;
+            wrap: word-wrap;
+            accessible-role: text;
+        }
+        if root.intro != "": Paragraph {
+            text: root.intro;
+            font-size: 15px;
+        }
+        Rectangle { height: 4px; }
+        @children
+    }
+}
+
+export component MainWindow inherits Window {
+    in property <string> version;
+    in property <string> edition;
+    in property <bool> plasma;
+    in-out property <bool> show-at-startup;
+    in-out property <int> page;
+    callback show-at-startup-toggled(bool);
+
+    title: "Bienvenida";
+    icon: Brand.logo;
+    preferred-width: 940px;
+    preferred-height: 640px;
+    min-width: 760px;
+    min-height: 500px;
+    background: Brand.frost;
+    default-font-size: 14px;
+
+    HorizontalLayout {
+        Rectangle {
+            width: 220px;
+            background: Brand.sunk;
+            VerticalLayout {
+                padding: 14px;
+                padding-top: 20px;
+                spacing: 4px;
+                alignment: start;
+                accessible-role: tab-list;
+                NavItem { text: "Bienvenida"; selected: page == 0; clicked => { page = 0; } }
+                NavItem { text: "Primeros pasos"; selected: page == 1; clicked => { page = 1; } }
+                NavItem { text: "Documentación"; selected: page == 2; clicked => { page = 2; } }
+                NavItem { text: "Ayuda"; selected: page == 3; clicked => { page = 3; } }
+                NavItem { text: "Contribuir"; selected: page == 4; clicked => { page = 4; } }
+            }
+        }
+
+        VerticalLayout {
+            Rectangle {
+                vertical-stretch: 1;
+
+                Page {
+                    width: 100%;
+                    height: 100%;
+                    shown: page == 0;
+                    title: "Te damos la bienvenida a Yeti Linux";
+
+                    HorizontalLayout {
+                        spacing: 16px;
+                        alignment: start;
+                        Image { source: Brand.logo; width: 64px; height: 64px; accessible-role: none; }
+                        VerticalLayout {
+                            alignment: center;
+                            spacing: 2px;
+                            Text { text: version; color: Brand.sapphire-deep; font-size: 18px; font-weight: 650; }
+                            Text { text: edition; color: Brand.ink-soft; font-size: 14px; }
+                        }
+                    }
+                    Text {
+                        text: "Computadoras escolares que siempre arrancan limpias.";
+                        color: Brand.sapphire-deep;
+                        font-size: 18px;
+                        font-weight: 600;
+                        wrap: word-wrap;
+                    }
+                    Paragraph {
+                        text: "Esta ventana te guía en tus primeros pasos, te muestra dónde pedir ayuda y dónde encontrar más información sobre Yeti Linux.";
+                    }
+                    Paragraph {
+                        text: "Al apagar cada computadora se borran las descargas, el historial y las sesiones abiertas, así que el siguiente grupo encuentra el equipo limpio y con sus programas listos.";
+                    }
+                    Paragraph {
+                        text: "De parte del equipo BETA, gracias por usar Yeti Linux. Ofrecemos el sistema gratis a las escuelas y les damos soporte. Que tengas una gran clase, y no dudes en enviarnos tus comentarios.";
+                    }
+                    HorizontalLayout {
+                        alignment: start;
+                        padding-top: 8px;
+                        Button {
+                            text: "¡Empecemos!";
+                            cta: true;
+                            clicked => { page = 1; }
+                        }
+                    }
+                }
+
+                Page {
+                    width: 100%;
+                    height: 100%;
+                    shown: page == 1;
+                    title: "Primeros pasos";
+                    intro: "Unos minutos para conocer tu computadora del salón.";
+
+                    Item {
+                        title: "Guarda tu trabajo fuera de la computadora";
+                        body: "Tu sesión vive en la memoria y se borra al apagar el equipo: descargas, historial y archivos de tu carpeta personal desaparecen. Antes de terminar la clase, guarda tus trabajos en una memoria USB o en tu cuenta en línea.";
+                        button: "Abrir archivos";
+                        command: "dolphin";
+                    }
+                    if plasma: Item {
+                        title: "Colores del escritorio";
+                        body: "Ponte cómodo: elige un tema claro u oscuro y tu color favorito. Los cambios duran hasta que apagues la computadora.";
+                        button: "Elegir tema";
+                        command: "systemsettings kcm_lookandfeel";
+                    }
+                    if plasma: Item {
+                        title: "Configuración del sistema";
+                        body: "Ajusta pantalla, sonido, red e idioma. Para que un cambio quede fijo en todo el salón, pídeselo al encargado de cómputo.";
+                        button: "Abrir configuración";
+                        command: "systemsettings";
+                    }
+                    Item {
+                        title: "Programas de clase";
+                        body: "LibreOffice, GeoGebra, Scratch, QGIS, Python y VS Code ya están instalados, con las mismas versiones para todo el grupo. Búscalos en el menú de inicio.";
+                    }
+                    Item {
+                        title: "Programas nuevos y actualizaciones";
+                        body: "Solo el personal de la escuela puede cambiar el sistema. El encargado agrega una línea en el archivo configuration.nix y aplica el cambio con «doas nixos-rebuild switch». Si una actualización falla, elige la versión anterior en el menú de arranque.";
+                    }
+                }
+
+                Page {
+                    width: 100%;
+                    height: 100%;
+                    shown: page == 2;
+                    title: "Documentación";
+                    intro: "Guías para entender Yeti Linux, del salón de clases al encargado de cómputo.";
+
+                    Item {
+                        title: "Cómo funciona Yeti Linux";
+                        body: "Todas las computadoras iguales, limpieza al apagar, protección contra cambios accidentales y programas de clase listos en minutos.";
+                        button: "Leer en el sitio";
+                        url: "https://luckytoshine.github.io/yetilinux/#arquitectura";
+                    }
+                    Item {
+                        title: "Notas del equipo BETA";
+                        body: "Por qué empezamos el proyecto y qué aprendimos en el camino.";
+                        button: "Leer el blog";
+                        url: "https://luckytoshine.github.io/yetilinux/#blog";
+                    }
+                    Item {
+                        title: "Guía de KDE Plasma";
+                        body: "El escritorio de Yeti Linux es KDE Plasma 6: barra de tareas, menú y carpetas muy parecidos a Windows. La guía de KDE explica cada parte.";
+                        button: "Abrir la guía";
+                        url: "https://userbase.kde.org/Plasma/es";
+                    }
+                    Item {
+                        title: "Manual de NixOS";
+                        body: "Para el encargado de cómputo: Yeti Linux se basa en NixOS. El manual explica cómo editar configuration.nix, actualizar el sistema y volver a una versión anterior. Está en inglés.";
+                        button: "Abrir el manual";
+                        url: "https://nixos.org/manual/nixos/stable/";
+                    }
+                }
+
+                Page {
+                    width: 100%;
+                    height: 100%;
+                    shown: page == 3;
+                    title: "Ayuda";
+                    intro: "Si eres alumno, pide ayuda primero a tu maestro o al encargado de cómputo: conocen la configuración de tu salón.";
+
+                    Item {
+                        title: "Equipo BETA";
+                        body: "Damos soporte gratuito a las escuelas que usan Yeti Linux. Escríbenos cuántas computadoras tiene tu laboratorio y qué programas usan en clase. Respondemos en menos de dos días hábiles.";
+                        button: "Escribirnos";
+                        url: "https://luckytoshine.github.io/yetilinux/#contacto";
+                    }
+                    Item {
+                        title: "Comunidad de NixOS";
+                        body: "Miles de usuarios resuelven dudas sobre NixOS, el sistema en el que se basa Yeti Linux. El foro está en inglés.";
+                        button: "Abrir el foro";
+                        url: "https://discourse.nixos.org/";
+                    }
+                    Paragraph {
+                        text: "Cuando pidas ayuda, sé paciente y respetuoso, y da información precisa: qué computadora usas, qué programa abriste y qué mensaje apareció.";
+                    }
+                }
+
+                Page {
+                    width: 100%;
+                    height: 100%;
+                    shown: page == 4;
+                    title: "Contribuir";
+                    intro: "Yeti Linux es software libre y está abierto a cualquiera que quiera participar.";
+
+                    Item {
+                        title: "Proyecto en GitHub";
+                        body: "Reporta errores, mejora los textos o propón programas para el salón. En GitHub puedes ver el código y cómo ayudar.";
+                        button: "Abrir GitHub";
+                        url: "https://github.com/LuckyToShine/yetilinux";
+                    }
+                }
+            }
+
+            Rectangle {
+                height: 1px;
+                background: Brand.border;
+            }
+            HorizontalLayout {
+                padding: 10px;
+                padding-right: 24px;
+                alignment: end;
+                CheckBox {
+                    text: "Mostrar esta ventana al iniciar";
+                    checked <=> root.show-at-startup;
+                    toggled => { root.show-at-startup-toggled(self.checked); }
+                }
+            }
+        }
+    }
+}

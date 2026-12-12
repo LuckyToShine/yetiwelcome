@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Bienvenida
+GenericName=Pantalla de bienvenida
+Comment=Primeros pasos en Yeti Linux
+Exec=yetiwelcome
+Icon=yetiwelcome
+Terminal=false
+Categories=Settings;DesktopSettings;
+StartupNotify=false

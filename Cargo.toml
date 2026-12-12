@@ -1,0 +1,13 @@
+[package]
+name = "yetiwelcome"
+version = "3.0.0"
+edition = "2024"
+description = "Pantalla de bienvenida de Yeti Linux"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/LuckyToShine/yetiwelcome"
+
+[dependencies]
+slint = "1.19"
+
+[build-dependencies]
+slint-build = "1.19"
