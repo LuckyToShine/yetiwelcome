@@ -78,8 +78,8 @@ msgstr "Open settings"
 msgid "Programas de clase"
 msgstr "Class software"
 
-msgid "LibreOffice, GeoGebra, Scratch, QGIS, Python y VS Code ya están instalados, con las mismas versiones para todo el grupo. Búscalos en el menú de inicio."
-msgstr "LibreOffice, GeoGebra, Scratch, QGIS, Python and VS Code are already installed, with the same versions for the whole group. Find them in the start menu."
+msgid "LibreOffice, QGIS, Python y VS Code ya están instalados, con las mismas versiones para todo el grupo. Búscalos en el menú de inicio."
+msgstr "LibreOffice, QGIS, Python and VS Code are already installed, with the same versions for the whole group. Find them in the start menu."
 
 msgid "Programas nuevos y actualizaciones"
 msgstr "New software and updates"
